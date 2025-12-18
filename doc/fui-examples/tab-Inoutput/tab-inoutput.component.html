@@ -1,0 +1,13 @@
+<section>
+  <div>Current Selected Index: {{selectedIndex}}</div>
+  <fui-radio-group [(ngModel)]="selectedIndex">
+    <fui-radio-item [value]="0">0</fui-radio-item>
+    <fui-radio-item [value]="1">1</fui-radio-item>
+    <fui-radio-item value="fui">fui</fui-radio-item>
+  </fui-radio-group>
+  <fui-tab [(selectedIndex)]="selectedIndex" (selectedIndexChange)="tabChange($event)">
+    <div *fuiTabPane="'hello'">hello</div>
+    <div *fuiTabPane="'world'">world</div>
+    <div *fuiTabPane="'fui'; index: 'fui'">fui</div>
+  </fui-tab>
+</section>

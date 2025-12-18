@@ -1,0 +1,13 @@
+button{
+  margin-right: 20px;
+} 
+
+.fui-btn-lg {
+  display: block;
+  margin-bottom: 8px;
+  width: 320px;
+}  
+.fui-btn-group button{
+  margin-right: 0;
+}
+

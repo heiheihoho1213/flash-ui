@@ -1,0 +1,22 @@
+@import '../../../styles/util'
+
+.tip
+
+  &-top
+    display: flex
+    align-items: center
+
+    &-title
+      font-weight: bold
+      margin-left: 16px
+
+  &-message
+    min-height: 68px
+    padding: 20px 0 0 38px
+    line-height: 20px
+    white-space: pre-wrap
+    word-break: break-all
+
+\:host ::ng-deep
+  .fui-modal-foot
+    justify-content: flex-end

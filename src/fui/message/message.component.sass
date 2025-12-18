@@ -1,0 +1,26 @@
+@import '../../styles/util'
+
+.fui-message
+
+  &-notice
+    padding: 8px 8px 12px 8px
+    text-align: center
+
+    &:first-child
+      margin-top: -8px
+
+  &-notice-content
+    padding: 8px 16px
+    border-radius: 2px
+    background: $bg-body
+    box-shadow: 0 4px 12px rgba(0,0,0,.15)
+    display: inline-block
+    pointer-events: all
+    font-size: $font-md
+
+  &-custom-content
+    @include flex-align(center, flex-start)
+
+    svg
+      flex-shrink: 0
+      margin-right: 8px

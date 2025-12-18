@@ -1,0 +1,22 @@
+.fui-doc-viewer
+  margin-right: 240px
+
+.fui-contributors
+  margin: -30px 30px 30px 30px
+
+.fui-anchor
+  position: fixed
+  z-index: 1
+  top: 48px
+  right: 20px
+  width: 200px
+  max-height: calc(100vh - 48px)
+  padding: 24px 0
+  overflow: hidden
+
+  &:hover
+    overflow-y: auto
+
+\:host ::ng-deep .fui-anchor::-webkit-scrollbar
+  width: 0.4rem
+  height: 0.4rem

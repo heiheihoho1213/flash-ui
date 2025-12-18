@@ -1,0 +1,15 @@
+.two-input {
+  display: flex;
+}
+
+.two-input > * {
+  margin-right: 10px;
+}
+
+form {
+  width: 600px;
+}
+
+.fui-input, .fui-textarea, .fui-datepicker-input {
+  display: block;
+}

@@ -1,0 +1,13 @@
+<section>
+  <fui-tab (selectedIndexChange)="tabChange($event)">
+    <div *fuiTabPane="'hello'" [fuiLoading]="loading">
+      <span>hello</span>
+    </div>
+    <div *fuiTabPane="'world'" [fuiLoading]="loading">
+      <span>world</span>
+    </div>
+    <div *fuiTabPane="'fui'" [fuiLoading]="loading">
+      <span>fui</span>
+    </div>
+  </fui-tab>
+</section>

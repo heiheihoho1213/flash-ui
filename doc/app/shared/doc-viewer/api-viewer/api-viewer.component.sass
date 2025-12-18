@@ -1,0 +1,25 @@
+@import 'util.sass'
+
+\:host
+  display: block
+
+.fui-table.fui-table-outline
+  border-radius: 4px
+  overflow: hidden
+
+.api
+
+  &-name
+    @include flex-align(center, flex-start)
+
+  &-name,
+  &-content,
+  &-default,
+  &-return
+    font-family: Consolas, Monaco, monospace
+
+  &-modifier
+    color: $primary-normal
+
+  &-variable
+    color: $primary-active

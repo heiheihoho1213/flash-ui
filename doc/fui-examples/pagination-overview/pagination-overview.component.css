@@ -1,0 +1,27 @@
+.option-form, .params {
+  display: flex;
+}
+
+.option-form {
+  margin-top: 20px;
+  margin-left: -20px;
+}
+
+.option-form > .fui-form-item {
+  width: 180px;
+}
+
+.apply-button {
+  display: flex;
+  justify-content: center;
+}
+
+.params {
+  font-size: 14px;
+}
+
+.params input {
+  width: 100px;
+  margin-left: 10px;
+  margin-right: 20px;
+}

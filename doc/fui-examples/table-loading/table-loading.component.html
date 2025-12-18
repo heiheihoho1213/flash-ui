@@ -1,0 +1,14 @@
+<section>
+  <fui-table [fuiTableFlex]="[1,1,1,2]" [loading]="loading">
+    <fui-table-head>
+      <div>Name</div>
+      <div>Alias</div>
+    </fui-table-head>
+    <fui-table-row *ngFor="let datum of loadingTableData">
+      <div>{{datum.name}}</div>
+      <div>{{datum.alias}}</div>
+    </fui-table-row>
+  </fui-table>
+  <button fuiBtn="primary" *ngIf="!loading" (click)="startLoading()">Loading</button>
+  <button fuiBtn="primary" *ngIf="loading" (click)="stopLoading()">Loaded</button>
+</section>

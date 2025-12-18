@@ -1,0 +1,16 @@
+<!--背景-->
+<div #backdrop class="fui-modal-backdrop" (click)="backdropClose && close()"></div>
+
+<!--对话框-->
+<div #dialog class="fui-modal-dialog" [attr.size]="size">
+  <!--标题-->
+  <div class="fui-modal-title" *ngIf="title">
+    <div class="title">
+      {{title | translate}}
+    </div>
+    <svg fuiIcon="cross" class="fui-modal-close" (click)="close()" size="sm" color="secondary"></svg>
+  </div>
+  <div class="fui-modal-body">
+    <ng-template #modalBody></ng-template>
+  </div>
+</div>

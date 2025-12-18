@@ -1,0 +1,83 @@
+@import 'util.sass'
+
+\:host
+  display: inline-block
+
+.search
+  @include flex-align(center, flex-start)
+
+  &-input
+    width: 300px
+
+  &-result
+    width: 480px
+    max-height: 500px
+    padding: 8px 0
+    overflow: auto
+
+    &-item
+      @include flex-align(center, flex-start)
+      min-height: 32px
+      margin: 4px 0
+
+      .title
+        flex: 1
+        line-height: 32px
+        padding: 0 12px
+        text-align: right
+        color: $text-mute
+
+      .match
+        flex: 3
+        min-height: 32px
+        line-height: 20px
+        padding: 6px 12px
+        border-left: 1px solid $border-mute
+        text-align: left
+        cursor: pointer
+        outline: none
+
+        &:hover
+          background: $primary-menu-hover
+
+        &-title
+          @include text-ellipsis()
+          font-weight: bold
+          font-size: $font-md
+
+        &-text
+          font-size: $font-sm
+          word-break: break-all
+
+\:host ::ng-deep
+
+  .search-input
+
+    input
+      padding-right: 12px
+      padding-left: 40px
+      border: none
+      background: $bg-hover
+      border-radius: 16px
+
+      &::placeholder
+        color: $text-minor
+
+    .fui-icon
+      right: auto
+      left: 12px
+
+::ng-deep
+
+  .search-result
+
+    .match-title
+
+      .match-token
+        background: $primary-menu-active
+        color: $primary-active
+
+    .match-text
+
+      .match-token
+        border-bottom: 2px solid $primary-normal

@@ -1,0 +1,15 @@
+<fui-doc-viewer
+  documentUrl="/assets/markdown/fui-MD-EXAMPLE.html"
+  (contentLoaded)="onContentLoaded()"
+></fui-doc-viewer>
+
+<fui-contributors></fui-contributors>
+
+<fui-anchor [container]="elem.nativeElement">
+  <fui-anchor-link
+    *ngFor="let toc of tocs"
+    [href]="'#' + toc.id"
+    [title]="toc.name"
+  >
+  </fui-anchor-link>
+</fui-anchor>

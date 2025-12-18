@@ -1,0 +1,15 @@
+<h3>Template</h3>
+<section>
+  <fui-tab>
+    <ng-template #helloTemplate>
+      Hello⭐
+    </ng-template>
+    <ng-template #worldTemplate>
+      World <svg fuiIcon="globe"></svg>
+    </ng-template>
+
+    <div *fuiTabPane="'';template: helloTemplate"></div>
+    <div *fuiTabPane="'';template: worldTemplate"></div>
+    <div *fuiTabPane="'fui'">fui</div>
+  </fui-tab>
+</section>

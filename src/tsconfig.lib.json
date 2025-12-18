@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../out-tsc/app",
+    "declarationMap": true,
+    "baseUrl": "./",
+    "module": "es2015",
+    "types": [
+      "node",
+      "lodash-es"
+    ]
+  },
+  "exclude": [
+    "test.ts",
+    "**/*.spec.ts"
+  ],
+  "angularCompilerOptions": {
+    "enableIvy": false
+  }
+}

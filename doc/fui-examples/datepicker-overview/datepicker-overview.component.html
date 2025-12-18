@@ -1,0 +1,17 @@
+<div>
+  <h3>datepicker A</h3>
+  <fui-datepicker-input [datepicker]="picker" [max]="maxDate" [min]="minDate"></fui-datepicker-input>
+  <fui-datepicker #picker></fui-datepicker>
+</div>
+
+<div style="margin-top: 2rem">
+  <h3>datepicker B</h3>
+  <fui-datepicker-input
+    [datepicker]="picker1"
+    [(ngModel)]="date"
+    [showTime]="true"
+    [format]="'yyyy/MM/dd HH:mm:ss'"
+    [placeholder]="'select date'"
+  ></fui-datepicker-input>
+  <fui-datepicker #picker1 (selectedChanged)="onDateChange($event)"></fui-datepicker>
+</div>

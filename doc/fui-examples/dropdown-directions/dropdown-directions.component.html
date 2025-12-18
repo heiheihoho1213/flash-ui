@@ -1,0 +1,15 @@
+<section>
+  <ng-container *ngFor="let dir of directions">
+    <button fuiBtn="primary" [fuiDropdownTrigger]="dropdown" (fuiDropdownVisible)="onDropdownVisibleChange($event)">
+      {{ dir }}
+    </button>
+    <fui-dropdown #dropdown [direction]="dir" [caret]="false">
+      <fui-dropdown-item [class.active]="true">
+        <a routerLink="/gallery/form">form</a>
+      </fui-dropdown-item>
+      <fui-dropdown-item>
+        <a routerLink="/gallery/btn">button</a>
+      </fui-dropdown-item>
+    </fui-dropdown>
+  </ng-container>
+</section>

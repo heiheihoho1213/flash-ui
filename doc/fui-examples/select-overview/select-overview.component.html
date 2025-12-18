@@ -1,0 +1,17 @@
+<section>
+  <fui-select
+    placeholder="fui select example"
+    [(ngModel)]="objectOption"
+    (ngModelChange)="modelChange($event)"
+    allowClear
+  >
+    <fui-select-option
+      *ngFor="let option of objectOptions"
+      [value]="option.value"
+      [disabled]="option.disabled"
+    >
+      {{option.label | fuiDefault }}
+    </fui-select-option>
+  </fui-select>
+  <span>objectOption: {{objectOption | json}}</span>
+</section>

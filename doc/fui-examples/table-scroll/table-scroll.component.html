@@ -1,0 +1,16 @@
+<section>
+  <fui-table [fuiTableFlex]="[1,1,2]">
+    <fui-table-head>
+      <div>Name</div>
+      <div>Sex</div>
+      <div>Age</div>
+    </fui-table-head>
+    <fui-table-scroll-body [maxHeight]=200>
+      <fui-table-row *ngFor="let datum of scrollTableData">
+        <div>{{datum.name}}</div>
+        <div>{{datum.sex}}</div>
+        <div>{{datum.age}}</div>
+      </fui-table-row>
+    </fui-table-scroll-body>
+  </fui-table>
+</section>

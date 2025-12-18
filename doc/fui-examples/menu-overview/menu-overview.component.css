@@ -1,0 +1,11 @@
+:host {
+  width: 100%;
+}
+
+.menus {
+  display: flex;
+}
+
+.fui-menu {
+  margin-right: 2rem
+}

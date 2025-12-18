@@ -1,0 +1,12 @@
+<h3>Basic</h3>
+
+<section>
+  <fui-anchor [container]="container">
+    <fui-anchor-link [href]="'#' + getLinkHref('Anchor')" title="Anchor"></fui-anchor-link>
+    <fui-anchor-link [href]="'#' + getLinkHref('Basic Anchor')" title="Basic Anchor"></fui-anchor-link>
+    <fui-anchor-link [href]="'#' + getLinkHref('API')" title="API">
+      <fui-anchor-link [href]="'#' + getLinkHref('fui-anchor-link')" title="fui-anchor-link"></fui-anchor-link>
+      <fui-anchor-link [href]="'#' + getLinkHref('fui-anchor')" title="fui-anchor"></fui-anchor-link>
+    </fui-anchor-link>
+  </fui-anchor>
+</section>

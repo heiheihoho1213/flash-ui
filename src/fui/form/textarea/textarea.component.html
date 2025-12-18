@@ -1,0 +1,15 @@
+<textarea
+  placeholder="{{parsedPlaceholder | translate}}"
+  [(ngModel)]="value"
+  [ngClass]="{'fui-input-invalid': shouldValidate && (invalid | async)}"
+  [disabled]="disabled"
+  [readonly]="readonly"
+  [rows]="rows"
+  [maxlength]="maxlength"
+></textarea>
+<fui-form-error
+  *ngIf="shouldValidate && (invalid | async)"
+  [validationResults]="failures | async"
+  [errorMsgs]="errorMsgs"
+>
+</fui-form-error>

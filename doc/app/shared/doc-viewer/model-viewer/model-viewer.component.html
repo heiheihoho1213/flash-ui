@@ -1,0 +1,10 @@
+<h2 class="model-title" id="Model">
+  Model
+</h2>
+<section class="model" *ngFor="let model of models">
+  <h3 class="fui-toc-item model-name" [id]="getViewId(model.name)" [attr.fui-toc-name]="model.name">
+    <span>{{ model.name }}</span>
+    <fui-type-label [type]="model.type"></fui-type-label>
+  </h3>
+  <pre><code class="language-typescript">{{model.content}}</code></pre>
+</section>

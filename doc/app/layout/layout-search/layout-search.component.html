@@ -1,0 +1,42 @@
+<fui-search
+  class="search-input"
+  placeholder="Search in fui"
+  [(ngModel)]="searchFilter"
+  (ngModelChange)="onSearch()"
+  [fuiDropdownTrigger]="searchResultDropdown"
+></fui-search>
+<fui-dropdown #searchResultDropdown direction="bottomLeft" [caret]="false" [open]="showSearchResults">
+  <div class="search-result">
+    <div class="search-result-item" *ngFor="let result of searchResults">
+      <div class="title">
+        {{result.item.title}}
+      </div>
+      <div
+        class="match"
+        [routerLink]="result.item.url"
+        [fragment]="result.item.id || result.item.context?.id"
+      >
+        <ng-container *ngIf="result.item.id">
+          <div
+            class="match-title"
+            [innerHTML]="result.matches[0].html"
+          >
+          </div>
+        </ng-container>
+        <ng-container *ngIf="!result.item.id">
+          <div
+            *ngIf="result.item.context"
+            class="match-title"
+            [innerHTML]="result.item.context.text"
+          >
+          </div>
+          <div
+            class="match-text"
+            [innerHTML]="result.matches[0].html"
+          >
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</fui-dropdown>

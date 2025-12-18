@@ -1,0 +1,16 @@
+<section>
+  <button fuiBtn="primary" [fuiDropdownTrigger]="titleDropdown">
+    Title
+  </button>
+  <fui-dropdown #titleDropdown>
+    <fui-dropdown-title>
+      Title
+    </fui-dropdown-title>
+    <fui-dropdown-item>
+      <a routerLink="/gallery/form">form</a>
+    </fui-dropdown-item>
+    <fui-dropdown-item>
+      <a routerLink="/gallery/button">button</a>
+    </fui-dropdown-item>
+  </fui-dropdown>
+</section>

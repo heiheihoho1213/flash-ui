@@ -1,0 +1,15 @@
+<section>
+  <fui-table [fuiTableFlex]="[1,1,2]" fuiTableOutline>
+    <fui-table-head>
+      <div>Name</div>
+      <div>Gender</div>
+      <div>Age</div>
+    </fui-table-head>
+    <fui-table-row *ngFor="let datum of tableData" >
+      <div>{{datum.name}}</div>
+      <div>{{datum.sex}}</div>
+      <div>{{datum.age}}</div>
+    </fui-table-row>
+  </fui-table>
+</section>
+  

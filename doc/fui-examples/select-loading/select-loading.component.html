@@ -1,0 +1,13 @@
+<section>
+  <fui-select
+    #select
+    placeholder="fui select example"
+    [loading]="loading"
+    [(ngModel)]="loadingOption"
+  >
+    <fui-select-option *ngFor="let option of loadingOptions" [value]="option">
+      {{option | fuiDefault}}
+    </fui-select-option>
+  </fui-select>
+  <span>optionSelected: {{loadingOption | json}}</span>
+</section>

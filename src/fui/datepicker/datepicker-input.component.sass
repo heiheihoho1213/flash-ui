@@ -1,0 +1,26 @@
+@import '../../styles/util'
+
+\:host
+  display: inline-block
+
+  .fui-datepicker-input-inner
+    position: relative
+
+  input
+    width: 100%
+
+  .fui-datepicker-toggle
+    @include flex-xy-center
+    position: absolute
+    top: 50%
+    transform: translateY(-50%)
+    right: 0.5rem
+    height: 1.5em
+    width: 1.75em
+    padding-right: 0
+    background: transparent
+    user-select: none
+    cursor: pointer
+    outline: 0
+    border: none
+

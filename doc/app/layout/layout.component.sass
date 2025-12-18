@@ -1,0 +1,69 @@
+@import 'util.sass'
+
+\:host
+  height: 100vh
+  overflow: hidden
+
+.head
+  position: relative
+  flex-shrink: 0
+  display: flex
+  align-items: center
+  justify-content: space-between
+  height: 48px
+  padding: 0 20px
+  border-bottom: 1px solid $border-default
+  background: fui-color(fill, light)
+
+  &-title
+    @include flex-align(center, flex-start)
+    min-width: 40px
+    margin-right: 32px
+    font-size: 24px
+    outline: none
+    cursor: pointer
+
+    &:hover
+      color: $brand-primary
+
+    img
+      height: 32px
+
+  &-nav
+    @include flex-align(center, flex-start)
+    flex: 1
+
+    &-item
+      height: 48px
+      line-height: 48px
+      margin-right: 32px
+      padding:  0 4px
+      border-top: 2px solid transparent
+      text-decoration: none
+
+      &:hover
+        color: $primary-hover
+
+      &.active
+        border-top: 2px solid $primary-normal
+        color: $primary-hover
+
+  &-search
+    margin: 0 32px
+
+  &-operations
+    @include flex-align(center, flex-end)
+
+    .fui-btn
+      min-width: 60px
+
+.icon-btn
+  height: 32px
+  margin-right: 24px
+
+::ng-deep
+
+  .theme-choice
+    @include flex-align(center, space-between)
+    width: 72px
+    text-align: left

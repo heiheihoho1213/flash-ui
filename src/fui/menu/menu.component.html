@@ -1,0 +1,13 @@
+<ng-container *ngIf="menuHeadTemplate">
+  <ng-container *ngTemplateOutlet="menuHeadTemplate; context: context"></ng-container>
+</ng-container>
+<div class="fui-menu-title" *ngIf="menuTitle">{{menuTitle}}</div>
+<div class="fui-menu-body">
+  <ng-content></ng-content>
+  <ng-container *ngIf="menuTemplate">
+    <ng-container *ngTemplateOutlet="menuTemplate; context: context"></ng-container>
+  </ng-container>
+</div>
+<div class="fui-menu-foot">
+  <svg (click)="toggle()" fuiIcon="menu-collapse" class="fui-menu-toggle"></svg>
+</div>

@@ -1,0 +1,7 @@
+<section>
+  <fui-select placeholder="top" direction="top" [(ngModel)]="stringOption">
+    <fui-select-option *ngFor="let option of stringOptions" [value]="option">
+      {{option | fuiDefault }}
+    </fui-select-option>
+  </fui-select>
+</section>

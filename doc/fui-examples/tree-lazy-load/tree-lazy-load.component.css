@@ -1,0 +1,15 @@
+.fui-tree-node-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 24px;
+}
+
+.fui-icon {
+  cursor: pointer;
+  transition: transform .1s;
+}
+
+.fui-icon.expanded {
+  transform: rotate(90deg);
+}

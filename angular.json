@@ -1,0 +1,160 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "fui": {
+      "root": "src",
+      "sourceRoot": "src/fui",
+      "projectType": "library",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "src/tsconfig.lib.json",
+            "project": "src/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "src/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "src/test.ts",
+            "karmaConfig": "./karma.conf.js",
+            "polyfills": "src/polyfills.ts",
+            "tsConfig": "src/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
+        }
+      }
+    },
+    "doc": {
+      "root": "",
+      "sourceRoot": "doc",
+      "projectType": "application",
+      "architect": {
+        "build": {
+          "builder": "@angular-builders/custom-webpack:browser",
+          "options": {
+            "aot": false,
+            "outputPath": "dist",
+            "index": "doc/index.html",
+            "main": "doc/main.ts",
+            "tsConfig": "doc/tsconfig.json",
+            "polyfills": "doc/polyfills.ts",
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "doc/app/styles"
+              ]
+            },
+            "assets": [
+              "doc/assets",
+              "doc/favicon.png"
+            ],
+            "styles": [
+              "doc/app/styles/index.sass",
+              "./node_modules/monaco-editor/min/vs/editor/editor.main.css"
+            ],
+            "scripts": [],
+            "customWebpackConfig": {
+              "path": "./webpack-worker.config.js",
+              "replaceDuplicatePlugins": true
+            },
+            "allowedCommonJsDependencies": [
+              "lodash",
+              "lodash-es",
+              "typescript",
+              "highlight.js/lib/highlight",
+              "monaco-editor/esm/vs/editor/editor.api"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "doc/tsconfig.prod.json",
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": true,
+              "aot": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": false,
+              "fileReplacements": [
+                {
+                  "replace": "doc/environments/environment.ts",
+                  "with": "doc/environments/environment.prod.ts"
+                },
+                {
+                  "replace": "doc/app/styles/index.sass",
+                  "with": "doc/app/styles/index.prod.sass"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-builders/custom-webpack:dev-server",
+          "options": {
+            "browserTarget": "doc:build",
+            "port": 4302
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "doc:build:production"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "doc/test.ts",
+            "karmaConfig": "./karma.conf.js",
+            "polyfills": "doc/polyfills.ts",
+            "scripts": [],
+            "styles": [
+              "doc/app/styles/index.sass"
+            ],
+            "assets": [
+              "doc/assets",
+              "doc/favicon.png"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "doc/**/*.ts",
+              "doc/**/*.html"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "fui",
+  "schematics": {
+    "@schematics/angular:component": {
+      "prefix": "fui",
+      "style": "sass"
+    },
+    "@schematics/angular:directive": {
+      "prefix": "fui"
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

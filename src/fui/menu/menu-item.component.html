@@ -1,0 +1,10 @@
+<svg class="icon" *ngIf="icon" [fuiIcon]="icon"></svg>
+<fui-avatar *ngIf="collapsed && textHead.length > 0" [text]="textHead" size="sm"></fui-avatar>
+<ng-container *ngIf="menuItemTemplate">
+  <ng-container *ngTemplateOutlet="menuItemTemplate; context: context"></ng-container>
+</ng-container>
+<ng-container *ngIf="!menuItemTemplate">
+  <div *ngIf="!collapsed" class="content">
+    <ng-content></ng-content>
+  </div>
+</ng-container>

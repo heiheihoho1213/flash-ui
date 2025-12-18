@@ -1,0 +1,11 @@
+<section>
+  <fui-tab>
+    <div *fuiTabPane="'hello'">hello</div>
+    <div *fuiTabPane="'world'">
+      <fui-tab-preserve-world></fui-tab-preserve-world>
+    </div>
+    <div *fuiTabPane="'world'; forceReload: true">
+      <fui-tab-preserve-world></fui-tab-preserve-world>
+    </div>
+  </fui-tab>
+</section>

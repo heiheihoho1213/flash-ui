@@ -1,0 +1,20 @@
+$fui-tree-node-content-height: 40px
+$fui-tree-node-level-padding: 32px
+$fui-tree-node-widget-width: 24px
+
+.fui-tree
+  display: block
+
+.fui-tree-node-content
+  @include flex-align(center, flex-start)
+  min-height: $fui-tree-node-content-height
+  flex: 1
+  overflow: hidden
+  word-wrap: break-word
+
+.fui-tree-node-outlet
+  padding-left: $fui-tree-node-level-padding
+
+.fui-tree-select
+  @include flex-xy-center
+  width: $fui-tree-node-widget-width

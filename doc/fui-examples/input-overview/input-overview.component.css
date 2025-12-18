@@ -1,0 +1,8 @@
+section {
+  width: 40rem;
+}
+
+.fui-input,
+.fui-input-number {
+  width: 200px;
+}

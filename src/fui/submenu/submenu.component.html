@@ -1,0 +1,8 @@
+<div class="fui-submenu-header" [ngClass]="{'space-between': backUrl}">
+   <a [routerLink]="backUrl" *ngIf="backUrl">
+    <svg class="angle-left" fuiIcon="angle-up"></svg>
+  </a>
+  <svg (click)="toggle()" fuiIcon="menu-collapse" class="fui-submenu-toggle"></svg>
+</div>
+
+<ng-content></ng-content>

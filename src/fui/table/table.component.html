@@ -1,0 +1,7 @@
+<ng-content></ng-content>
+<div *ngIf="!loading && empty" class="fui-table-no-content-slogan">
+  {{'fui.TABLE.NO_CONTENT' | translate}}
+</div>
+<div *ngIf="loading" class="fui-table-loading">
+  <svg fuiIcon="loading" color="secondary" class="fui-rotate"></svg>
+</div>

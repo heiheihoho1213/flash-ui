@@ -1,0 +1,8 @@
+:host {
+  width: 100%;
+  display: flex;
+}
+
+.fui-menu {
+  margin-right: 2rem
+}

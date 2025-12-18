@@ -1,0 +1,11 @@
+<section>
+  <fui-select
+    placeholder="fui select example"
+    [(ngModel)]="stringOption"
+  >
+    <fui-select-option *ngFor="let option of stringOptions" [value]="option">
+      {{option | fuiDefault }}
+    </fui-select-option>
+  </fui-select>
+  <span>stringOption: {{stringOption | json}}</span>
+</section>

@@ -1,0 +1,19 @@
+<table class="fui-calendar-table">
+  <thead class="fui-calendar-table-header">
+    <tr><th colspan="4"></th></tr>
+  </thead>
+  <tbody fui-calendar-body
+          role="grid"
+          view="year"
+          allowDisabledSelection="true"
+          [label]="_yearLabel"
+          [rows]="_months"
+          [todayValue]="_todayMonth"
+          [selectedValue]="_selectedMonth"
+          [labelMinRequiredCells]="2"
+          [numCols]="4"
+          [cellAspectRatio]="4 / 7"
+          [activeCell]="_dateAdapter.getMonth(activeDate)"
+          (selectedValueChange)="_monthSelected($event)">
+  </tbody>
+</table>

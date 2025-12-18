@@ -1,0 +1,17 @@
+<h3>Basic</h3>
+<div>
+  <span> Title for last tab: </span> 
+  <fui-input
+    [(ngModel)]="fuiName"
+  ></fui-input>
+</div>
+<section>
+  <fui-checkbox [(ngModel)]="showMiddlePane">show middle pane</fui-checkbox>
+  <fui-tab>
+    <div *fuiTabPane="helloName">hello</div>
+    <ng-container *ngIf="showMiddlePane">
+      <div *fuiTabPane="asyncName">async</div>
+    </ng-container>
+    <div *fuiTabPane="fuiName">fui</div>
+  </fui-tab>
+</section>

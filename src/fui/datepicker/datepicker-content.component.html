@@ -1,0 +1,12 @@
+<fui-calendar
+  [id]="datepicker.id"
+  [startAt]="datepicker.startAt"
+  [startView]="datepicker.startView"
+  [minDate]="datepicker._minDate"
+  [maxDate]="datepicker._maxDate"
+  [selected]="datepicker._selected"
+  [showTime]="datepicker._showTime"
+  [format]="datepicker._format"
+  (selectedChange)="datepicker._select($event)"
+  (userSelection)="datepicker.close()"
+></fui-calendar>

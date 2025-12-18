@@ -1,0 +1,7 @@
+<ul class="nav fui-layout2-sider">
+  <li *ngFor="let guide of guides" [routerLink]="[guide]" routerLinkActive="active">
+    {{guide | titlecase}}
+  </li>
+</ul>
+
+<router-outlet></router-outlet>

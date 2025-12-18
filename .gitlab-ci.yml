@@ -1,0 +1,93 @@
+image: 172.16.1.99/frontend/flash-ui/build/flash-ui-11
+before_script:
+  - echo "Namespace" $CI_PROJECT_NAMESPACE
+  - echo "Project" $CI_PROJECT_NAME
+
+stages:
+  - test
+  - deploy
+  - search
+  - publish
+
+build-aot:
+  stage: test
+  script:
+    - chmod +x buildprod.sh
+    - ./buildprod.sh
+  only:
+    - merge_requests
+  tags:
+    - k8s
+
+unit-test:
+  stage: test
+  script:
+    - echo "unit-test"
+    - cd /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME
+    - cp -r /usr/src/app/node_modules /TDC/flash-ui/node_modules
+    - npm run test:single
+  only:
+    - merge_requests
+  tags:
+    - k8s
+
+deploy-doc:
+  stage: deploy
+  script:
+    - echo "build doc"
+    - cd /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME
+    - cp -r /usr/src/app/node_modules /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME/node_modules
+    - npm run build:fui
+    - npm run build:doc
+    - |
+      if [ -n "$DEPLOY_HOST" ] && [ -n "$DEPLOY_PASSWORD" ] && [ -n "$DEPLOY_PATH" ]; then
+        mkdir ~/.ssh
+        ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts
+        sshpass -p $DEPLOY_PASSWORD ssh root@$DEPLOY_HOST "rm -fr $DEPLOY_PATH/dist"
+        sshpass -p $DEPLOY_PASSWORD scp -r dist root@$DEPLOY_HOST:$DEPLOY_PATH/
+        echo "doc uploaded"
+      else
+        echo "Deploy variables not set, skipping deployment"
+      fi
+  artifacts:
+    expire_in: 1 mos
+    paths:
+      - dist
+  only:
+    - master
+  tags:
+    - k8s
+
+search:
+  stage: search
+  script:
+    - echo "generate search context"
+    - cd /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME
+    - cp -r /usr/src/app/node_modules /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME/node_modules
+    - |
+      if [ -n "$SEARCH_URL" ] && [ -n "$DEPLOY_HOST" ] && [ -n "$DEPLOY_PASSWORD" ] && [ -n "$DEPLOY_SEARCH_PATH" ]; then
+        npm run search -- --url=$SEARCH_URL --dest=search/
+        mkdir ~/.ssh
+        ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts
+        sshpass -p $DEPLOY_PASSWORD scp -r search root@$DEPLOY_HOST:$DEPLOY_SEARCH_PATH/
+        echo "search context uploaded"
+      else
+        echo "Deploy variables not set, skipping search deployment"
+      fi
+  only:
+    - master
+  tags:
+    - k8s
+
+publish:
+  stage: publish
+  script:
+    - echo "publish fui"
+    - cd /$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME
+    - cp -r /usr/src/app/node_modules /TDC/flash-ui/node_modules
+    - npm run build:fui
+    - npm run publish:fui
+  only:
+    - tags
+  tags:
+    - k8s

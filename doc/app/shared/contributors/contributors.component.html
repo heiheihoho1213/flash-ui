@@ -1,0 +1,9 @@
+<div class="contributor-list">
+  <ng-container *ngFor="let contributor of contributors">
+    <fui-avatar
+      *ngIf="contributor.avatar_url"
+      [src]="contributor.avatar_url"
+      [fuiTooltip]="contributor.name"
+    ></fui-avatar>
+  </ng-container>
+</div>

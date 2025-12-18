@@ -1,0 +1,33 @@
+<div class="position">
+  <div class="position-top">
+    <ng-container *ngFor="let top of topPositions">
+      <button fuiTooltip="Tooltip content" [fuiTooltipPlacement]="top" fuiBtn="primary" fuiBtnOutline>
+        {{top}}
+      </button>
+    </ng-container>
+  </div>
+
+  <div class="position-bottom">
+    <ng-container *ngFor="let bottom of bottomPositions">
+      <button fuiTooltip="Tooltip content" [fuiTooltipPlacement]="bottom" fuiBtn="primary" fuiBtnOutline>
+        {{bottom}}
+      </button>
+    </ng-container>
+  </div>
+
+  <div class="position-left">
+    <ng-container *ngFor="let left of leftPositions">
+      <button fuiTooltip="Tooltip content" [fuiTooltipPlacement]="left" fuiBtn="primary" fuiBtnOutline>
+        {{left}}
+      </button>
+    </ng-container>
+  </div>
+
+  <div class="position-right">
+    <ng-container *ngFor="let right of rightPositions">
+      <button fuiTooltip="Tooltip content" [fuiTooltipPlacement]="right" fuiBtn="primary" fuiBtnOutline>
+        {{right}}
+      </button>
+    </ng-container>
+  </div>
+</div>

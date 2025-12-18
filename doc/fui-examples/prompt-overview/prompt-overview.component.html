@@ -1,0 +1,7 @@
+<section class="container" *ngFor="let item of promptData">
+  <fui-prompt
+    [type]="item.type"
+  >
+    <span>{{ item.message }}</span>
+  </fui-prompt>
+</section>

@@ -1,0 +1,62 @@
+.fui-upload
+
+  &-list:first
+    margin-top: 14px
+
+  &-list
+    margin-top: 10px
+    width: 100%
+
+    .container-top
+      width: 100%
+      display: flex
+      margin-bottom: 8px
+
+      .font
+        @include text-ellipsis
+        display: inline-block
+        width: calc(100% - 46px)
+        margin-right: auto
+        line-height: 16px
+        font-size: 12px
+        color: $text-default
+
+      .noRightMargin
+        margin-right: 0 !important
+        width: 100%
+        
+      .fui-icon
+        width: 12px
+        height: 12px
+        fill: $icon-default
+        margin: auto 0
+
+      .file
+        margin-right: 8px
+
+      .cross
+        cursor: pointer
+
+      .repeat
+        cursor: pointer
+        margin-right: 8px
+
+    .fui-progress
+      margin-left: 22px
+      width: calc(100% - 22px)
+      display: block
+
+      .fui-progress-bar
+        height: 2px
+
+      .fui-progress-status
+        display: none
+
+  &-tips
+    @include text-ellipsis
+    widows: 100%
+    height: 16px
+    margin-top: 10px
+    line-height: 19px
+    font-size: 12px
+    color: $text-mute

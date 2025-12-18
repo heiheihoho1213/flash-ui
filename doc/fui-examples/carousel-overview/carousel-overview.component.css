@@ -1,0 +1,25 @@
+:host {
+  padding: 2rem;
+}
+
+.fui-carousel {
+  height: 200px;
+  width: 400px;
+  background: blue;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.2rem 0.25rem rgba(0, 0, 0, 0.1);
+}
+
+.fui-carousel .slick-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.fui-carousel .slick-slide h2 {
+  height: 200px;
+  line-height: 200px;
+  color: #FFF;
+}
+

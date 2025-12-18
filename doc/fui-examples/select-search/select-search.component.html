@@ -1,0 +1,19 @@
+<section>
+  <fui-select
+    allowSearch
+    searchKey="label"
+    placeholder="fui select example"
+    [(ngModel)]="objectOption"
+    (ngModelChange)="modelChange($event)"
+  >
+    <fui-select-option
+      *ngFor="let option of objectOptions"
+      [label]="option.label"
+      [value]="option.value"
+      [disabled]="option.disabled"
+    >
+      {{option.label | fuiDefault}}
+    </fui-select-option>
+  </fui-select>
+  <span>objectOption: {{objectOption | json}}</span>
+</section>

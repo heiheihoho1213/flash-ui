@@ -1,0 +1,36 @@
+.fui-select {
+  width: 120px;
+  margin-right: 16px;
+  margin-bottom: 32px;
+}
+
+.fui-btn {
+  margin-right: 16px;
+}
+
+.year {
+  display: flex;
+  flex-wrap: wrap;
+  width: 1000px;
+}
+
+.month {
+  width: 234px;
+  margin-right: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--fui-line-color-normal);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.month-value {
+  height: 32px;
+  line-height: 32px;
+  background: var(--fui-fill-color-normal);
+  text-align: center;
+  font-size: 12px;
+}
+
+.month ::ng-deep .fui-calendar-lite {
+  border: none;
+}

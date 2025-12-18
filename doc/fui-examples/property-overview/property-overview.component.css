@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+:host div{
+  height: 30px;
+}
+
+.fui-property {
+  min-width: 15rem;
+}

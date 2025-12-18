@@ -1,0 +1,9 @@
+<a
+  (click)="goToClick($event)"
+  href="{{ href }}"
+  class="fui-anchor-link-title"
+  title="{{ titleString }}"
+>
+  <span *ngIf="titleString; else titleTemplate">{{ titleString }}</span>
+</a>
+<ng-content></ng-content>

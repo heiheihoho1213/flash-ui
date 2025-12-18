@@ -1,0 +1,13 @@
+<label class="input-checkbox">
+  <input
+    type="checkbox"
+    [(ngModel)]="value"
+    [disabled]="disabled || readonly"
+  >
+  <ng-content></ng-content>
+</label>
+<fui-form-error
+  *ngIf="shouldValidate && (invalid | async)"
+  [validationResults]="failures | async"
+>
+</fui-form-error>

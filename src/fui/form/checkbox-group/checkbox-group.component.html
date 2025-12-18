@@ -1,0 +1,11 @@
+<input
+  type="hidden"
+  [ngModel]="value"
+>
+<ng-content></ng-content>
+<fui-form-error
+  *ngIf="shouldValidate && (invalid | async)"
+  [validationResults]="failures | async"
+  [errorMsgs]="errorMsgs"
+>
+</fui-form-error>

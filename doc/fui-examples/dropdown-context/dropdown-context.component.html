@@ -1,0 +1,16 @@
+<section>
+  <div class="context" [fuiDropdownTrigger]="contextDropdown">
+    Context menu
+  </div>
+  <fui-dropdown #contextDropdown trigger="context" direction="bottomLeft" [caret]="false">
+    <fui-dropdown-title>
+      Title
+    </fui-dropdown-title>
+    <fui-dropdown-item>
+      <a>form</a>
+    </fui-dropdown-item>
+    <fui-dropdown-item>
+      <a>button</a>
+    </fui-dropdown-item>
+  </fui-dropdown>
+</section>

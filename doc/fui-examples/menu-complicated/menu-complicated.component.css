@@ -1,0 +1,30 @@
+.fui-menu {
+  height: 400px;
+}
+
+.menu-head {
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.panel {
+  display: flex;
+  min-height: 200px;
+  padding: 16px 0;
+}
+
+.panel-left {
+  flex: 1;
+  border-right: 1px dashed rgb(199,203,217, .2);
+}
+
+.panel-right {
+  flex: 1
+}
+
+.panel-right button {
+  margin-left: 16px;
+  margin-bottom: 8px;
+}

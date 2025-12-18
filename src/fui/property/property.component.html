@@ -1,0 +1,8 @@
+<svg class="icon" [fuiIcon]="icon" size="md" color="secondary"></svg>
+<div class="label">
+  {{ label }}:
+</div>
+<div class="value" (click)="goToLink()" [class.link]="value && link">
+  <ng-container *ngIf="value; else custom">{{ value }}</ng-container>
+  <ng-template #custom><ng-content></ng-content></ng-template>
+</div>

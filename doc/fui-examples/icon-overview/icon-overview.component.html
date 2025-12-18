@@ -1,0 +1,6 @@
+<section>
+  <div class="icon" *ngFor="let icon of icons" (click)="copyIconName(icon)">
+    <svg [fuiIcon]="icon" size="lg"></svg>
+    <div class="icon-name" [title]="icon">{{icon}}</div>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+<ng-container [ngSwitch]="type">
+  <svg *ngSwitchCase="'success'" fuiIcon="check-circle" size="sm"></svg>
+  <svg *ngSwitchCase="'info'" fuiIcon="info-circle" size="sm"></svg>
+  <svg *ngSwitchCase="'warning'" fuiIcon="exclamation-circle" size="sm"></svg>
+  <svg *ngSwitchCase="'error'" fuiIcon="cross-circle" size="sm"></svg>
+</ng-container>
+<ng-content></ng-content>

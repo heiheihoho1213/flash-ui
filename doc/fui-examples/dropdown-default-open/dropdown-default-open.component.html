@@ -1,0 +1,17 @@
+<section>
+  <button fuiBtn="primary" [fuiDropdownTrigger]="openDropdown">
+    DefaultOpen
+  </button>
+  <fui-dropdown #openDropdown [open]="open">
+    <fui-dropdown-item>
+      <a routerLink="/gallery/form">form</a>
+    </fui-dropdown-item>
+    <fui-dropdown-item>
+      <a routerLink="/gallery/button">button</a>
+    </fui-dropdown-item>
+  </fui-dropdown>
+
+  <button fuiBtn="primary" (click)="noTriggerOpen()">
+    NoTriggerOpen
+  </button>
+</section>

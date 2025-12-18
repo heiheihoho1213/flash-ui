@@ -1,0 +1,6 @@
+<label class="form-label" [fuiFlex]="_labelFlex" [title]="label">
+  <span *ngIf="required">*</span>{{label}}
+</label>
+<div class="fui-form-item-body" [fuiFlex]="_inputFlex">
+  <ng-content></ng-content>
+</div>

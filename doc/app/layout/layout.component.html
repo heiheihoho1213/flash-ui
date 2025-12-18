@@ -1,0 +1,43 @@
+<div class="head">
+  <div class="head-title" [routerLink]="['/gallery']">
+    <img src="assets/images/logo.svg">
+    <!-- F -->
+  </div>
+  <div class="head-nav">
+    <a class="head-nav-item" href [routerLink]="['/guides']" routerLinkActive="active">
+      Guides
+    </a>
+    <a class="head-nav-item" href [routerLink]="['/gallery']" routerLinkActive="active">
+      Gallery
+    </a>
+    <a class="head-nav-item" href [routerLink]="['/color']" routerLinkActive="active">
+      Color
+    </a>
+  </div>
+  <div class="head-search">
+    <fui-layout-search></fui-layout-search>
+  </div>
+  <div class="head-operations">
+    <div class="theme icon-btn" title="Theme" [fuiDropdownTrigger]="themeDropdown">
+      <svg fuiIcon="theme"></svg>
+    </div>
+    <fui-dropdown #themeDropdown placement="bottomRight">
+      <fui-dropdown-item *ngFor="let theme of themes" (click)="chooseTheme(theme)">
+        <div class="theme-choice">
+          {{theme.name}}
+          <svg fuiIcon="check" *ngIf="currentTheme === theme.key"></svg>
+        </div>
+      </fui-dropdown-item>
+    </fui-dropdown>
+
+    <a class="icon-btn" title="GitLab" href="#" target="_blank">
+      <svg fuiIcon="gitlab"></svg>
+    </a>
+
+    <button fuiBtn="default" fuiBtnOutline size="sm" (click)="toggleLanguage()">
+      {{currentLang === 'zh_CN' ? 'English' : '中文'}}
+    </button>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

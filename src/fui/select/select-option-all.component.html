@@ -1,0 +1,10 @@
+<ng-template #optionAllTemplate>
+  <div class="fui-select-option-all" (click)="clickHandler($event)">
+    <fui-checkbox [ngModel]="store.allSelected"></fui-checkbox>
+    <ng-content></ng-content>
+    <span *ngIf="!hasContent">
+      {{ 'fui.SELECT.ALL' | translate }}
+    </span>
+  </div>
+</ng-template>
+<ng-container [ngTemplateOutlet]="optionAllTemplate"></ng-container>
